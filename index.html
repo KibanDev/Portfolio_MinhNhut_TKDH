@@ -1,0 +1,1157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio - DoMinhNhut</title>
+    <meta property="og:title" content="Portfolio_MinhNhut" />
+    <meta property="og:description" content="Portfolio cá nhân của Minh Nhựt" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://kibandev.github.io/Portfolio/" />
+    <meta
+      property="og:image"
+      content="https://kibandev.github.io/Portfolio/img/preview.jpg"
+    />
+    <!-- 1. Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- 2. Google Fonts (Inter for full Vietnamese support) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- 3. Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- 4. GSAP (Anti-gravity Engine & ScrollTrigger) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- 5. Lenis Smooth Scrolling -->
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.39/dist/lenis.min.js"></script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { sans: ["Inter", "sans-serif"] },
+            colors: {
+              brand: { blue: "#3b82f6", glow: "#60a5fa" },
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      body {
+        background-color: #111827;
+        color: #ffffff;
+        font-family: "Inter", sans-serif;
+        overflow-x: hidden;
+        scroll-behavior: smooth;
+      }
+
+      /* Hiệu ứng kính mờ tối thượng cao cấp */
+      .glass-card {
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+        border-left: 1px solid rgba(255, 255, 255, 0.15);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+      }
+
+      /* Video Background mờ ảo */
+      .video-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: -2;
+        opacity: 0.3;
+      }
+
+      .overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          to bottom,
+          rgba(17, 24, 39, 0.5) 0%,
+          #111827 100%
+        );
+        z-index: -1;
+      }
+
+      /* Thẻ skill có thể thao tác với chuột */
+      .skill-item {
+        cursor: grab;
+        user-select: none;
+        will-change: transform;
+      }
+      .skill-item:active {
+        cursor: grabbing;
+      }
+
+      /* Avatar toả hào quang xanh */
+      .glow-avatar {
+        box-shadow: 0 0 50px rgba(96, 165, 250, 0.4);
+        transition:
+          box-shadow 0.4s ease,
+          transform 0.4s ease;
+      }
+      .glow-avatar:hover {
+        box-shadow: 0 0 80px rgba(96, 165, 250, 0.8);
+        transform: scale(1.05);
+      }
+
+      /* Spotlight Hover Effect */
+      .spotlight-card {
+        position: relative;
+        overflow: hidden;
+      }
+      .spotlight-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(
+          800px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+          rgba(255, 255, 255, 0.06),
+          transparent 40%
+        );
+        pointer-events: none;
+        z-index: 1;
+        opacity: 0;
+        transition: opacity 0.5s ease;
+      }
+      .spotlight-card:hover .spotlight-overlay {
+        opacity: 1;
+      }
+
+      /* Grain Filter */
+      .noise-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        pointer-events: none;
+        z-index: 9997;
+        opacity: 0.035;
+        background: url('data:image/svg+xml;utf8,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
+      }
+
+      /* Infinite Marquee */
+      .marquee-wrapper {
+        overflow: hidden;
+        white-space: nowrap;
+        display: flex;
+        width: 100%;
+      }
+      .marquee-content {
+        display: flex;
+        flex-shrink: 0;
+        justify-content: space-around;
+        min-width: 100%;
+      }
+
+      /* Typing Effect for Hero */
+      .typing-effect {
+        border-right: 3px solid #3b82f6;
+        white-space: nowrap;
+        overflow: hidden;
+        animation:
+          typing 3.5s steps(40, end) infinite alternate,
+          blink 0.75s step-end infinite;
+      }
+      @keyframes typing {
+        from {
+          width: 0;
+        }
+        to {
+          width: 100%;
+        }
+      }
+      @keyframes blink {
+        from,
+        to {
+          border-color: transparent;
+        }
+        50% {
+          border-color: #3b82f6;
+        }
+      }
+    </style>
+  </head>
+  <body class="antialiased md:cursor-none">
+    <!-- ================= PRELOADER ================= -->
+    <div
+      id="preloader"
+      class="fixed inset-0 z-[10000] bg-[#0a0f18] flex flex-col items-center justify-center pointer-events-none"
+    >
+      <div
+        class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300 font-mono text-5xl md:text-7xl font-bold tracking-widest relative ml-4"
+      >
+        <span id="load-prog">0</span>%
+        <div
+          class="absolute -bottom-6 left-0 h-[3px] bg-blue-500 transition-all duration-[200ms] ease-out w-0 rounded-full"
+          id="load-bar"
+          style="box-shadow: 0 0 15px rgba(59, 130, 246, 0.8)"
+        ></div>
+      </div>
+      <div
+        class="mt-12 text-gray-500 text-xs tracking-[0.4em] uppercase animate-pulse"
+      >
+        Initializing System...
+      </div>
+    </div>
+
+    <!-- Grain Overlay -->
+    <div class="noise-overlay"></div>
+
+    <!-- ================= FIXED SOCIAL SIDEBARS ================= -->
+    <div
+      class="hidden xl:flex fixed bottom-0 left-10 flex-col items-center gap-6 z-40 after:content-[''] after:w-[1px] after:h-24 after:bg-gray-500 after:mt-4"
+    >
+      <a
+        href="https://github.com/KibanDev"
+        target="_blank"
+        class="text-gray-400 hover:text-blue-400 hover:-translate-y-1 transition-all"
+        ><i data-lucide="github" class="w-5 h-5"></i
+      ></a>
+      <a
+        href="mailto:mnhut.dark@gmail.com"
+        class="text-gray-400 hover:text-cyan-400 hover:-translate-y-1 transition-all"
+        ><i data-lucide="mail" class="w-5 h-5"></i
+      ></a>
+    </div>
+
+    <div
+      class="hidden xl:flex fixed bottom-0 right-10 flex-col items-center gap-6 z-40 after:content-[''] after:w-[1px] after:h-24 after:bg-gray-500 after:mt-4"
+    >
+      <a
+        href="mailto:mnhut.dark@gmail.com"
+        class="font-mono text-sm tracking-widest text-gray-400 hover:text-blue-400 hover:-translate-y-1 transition-all"
+        style="writing-mode: vertical-rl"
+      >
+        mnhut.dark@gmail.com
+      </a>
+    </div>
+
+    <!-- ================= SCROLL PROGRESS BAR ================= -->
+    <div
+      id="scroll-progress"
+      class="fixed top-0 left-0 h-1 bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 z-[9999] w-0 shadow-[0_0_10px_rgba(59,130,246,0.8)]"
+    ></div>
+
+    <!-- ================= CUSTOM CURSOR ================= -->
+    <div
+      id="cursor-dot"
+      class="hidden md:block fixed top-0 left-0 w-2 h-2 bg-blue-400 rounded-full pointer-events-none z-[9999] transform -translate-x-1/2 -translate-y-1/2 shadow-[0_0_10px_rgba(59,130,246,0.8)]"
+    ></div>
+    <div
+      id="cursor-outline"
+      class="hidden md:block fixed top-0 left-0 w-8 h-8 border border-blue-400/50 rounded-full pointer-events-none z-[9998] transform -translate-x-1/2 -translate-y-1/2 transition-colors duration-300"
+    ></div>
+
+    <!-- ================= NAVBAR ================= -->
+    <nav
+      class="fixed top-0 w-full z-50 glass-card !rounded-none border-t-0 border-l-0 border-r-0 border-b border-white/5 bg-gray-900/40 px-6 py-4 transition-all duration-300"
+    >
+      <div class="max-w-7xl mx-auto flex justify-between items-center">
+        <a
+          href="#"
+          class="text-2xl font-bold tracking-tighter text-white glitch-text"
+          data-value="DMN.Dev"
+          >DMN.Dev</a
+        >
+        <div
+          class="hidden md:flex gap-8 items-center text-sm font-medium text-gray-300"
+        >
+          <a href="#about" class="hover:text-white transition-colors">About</a>
+          <a href="#skills" class="hover:text-white transition-colors"
+            >Skills</a
+          >
+          <a href="#projects" class="hover:text-white transition-colors"
+            >Projects</a
+          >
+          <a
+            href="#contact"
+            class="px-5 py-2 rounded-full bg-blue-600/20 text-blue-400 hover:bg-blue-600/30 transition-colors border border-blue-500/30"
+            >Connect</a
+          >
+        </div>
+        <!-- Mobile Menu Toggle -->
+        <button class="md:hidden text-gray-300 hover:text-white">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ================= HERO SECTION ================= -->
+    <section
+      class="relative min-h-[100vh] flex items-center justify-center pt-20 pb-32 px-4 overflow-hidden"
+    >
+      <!-- Video Nền -->
+      <video autoplay loop muted playsinline class="video-bg">
+        <source
+          src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260217_030345_246c0224-10a4-422c-b324-070b7c0eceda.mp4"
+          type="video/mp4"
+        />
+      </video>
+      <div class="overlay"></div>
+      <canvas
+        id="hero-particles"
+        class="absolute inset-0 w-full h-full z-0 opacity-40"
+      ></canvas>
+
+      <div
+        class="hero-content relative z-10 text-center max-w-4xl mx-auto flex flex-col items-center"
+      >
+        <!-- Avatar Glow -->
+        <div
+          class="relative w-44 h-44 rounded-full mb-10 glow-avatar border border-brand-glow p-1"
+        >
+          <!-- Chỗ này có thể chèn link tấm ảnh thật của bạn -->
+          <img
+            src="img/Me.jpg"
+            id="profile-img"
+            alt="Portrait"
+            class="w-full h-full object-cover rounded-full"
+          />
+        </div>
+
+        <!-- Tên & Chức Danh -->
+        <h1 class="text-5xl md:text-7xl font-bold mb-6 tracking-tight">
+          <span class="glitch-text cursor-default" data-value="Đỗ Minh Nhựt"
+            >Đỗ Minh Nhựt</span
+          >
+          <br />
+          <div class="inline-block mt-4">
+            <span
+              class="typing-effect text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 font-mono text-3xl md:text-5xl leading-tight"
+              >Android Developer</span
+            >
+          </div>
+        </h1>
+        <div class="flex flex-col sm:flex-row gap-5">
+          <a
+            href="#projects"
+            class="px-8 py-3 rounded-full bg-white text-black font-semibold hover:bg-gray-200 transition-all transform hover:scale-105"
+            >View Project</a
+          >
+          <a
+            href="#skills"
+            class="px-8 py-3 rounded-full glass-card text-white font-semibold hover:bg-white/10 transition-all border border-white/20 transform hover:scale-105"
+            >My Skills</a
+          >
+        </div>
+      </div>
+
+      <!-- Scroll Indicator -->
+      <div
+        class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce opacity-70 cursor-pointer"
+        onclick="window.scrollBy({ top: 500, behavior: 'smooth' })"
+      >
+        <span
+          class="text-[10px] tracking-widest uppercase text-gray-400 font-bold"
+          >Scroll</span
+        >
+        <i data-lucide="mouse" class="w-5 h-5 text-gray-400"></i>
+      </div>
+    </section>
+
+    <!-- ================= INFINITE MARQUEE ================= -->
+    <div
+      class="py-4 bg-blue-600/10 border-y border-blue-500/20 transform -rotate-2 scale-110 z-20 relative shadow-[0_0_30px_rgba(59,130,246,0.15)] overflow-hidden pointer-events-none"
+    >
+      <div
+        class="marquee-wrapper text-xl md:text-3xl font-black italic tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 opacity-80 uppercase"
+      >
+        <div class="marquee-content" id="marquee-1">
+          <span class="mx-6">Android Developer</span>
+          <span class="mx-6 text-gray-600">•</span>
+          <span class="mx-6">C# WinForm</span>
+          <span class="mx-6 text-gray-600">•</span>
+          <span class="mx-6">ASP.NET MVC</span>
+          <span class="mx-6 text-gray-600">•</span>
+          <span class="mx-6">Java</span>
+          <span class="mx-6 text-gray-600">•</span>
+        </div>
+        <div class="marquee-content" id="marquee-2">
+          <span class="mx-6">Android Developer</span>
+          <span class="mx-6 text-gray-600">•</span>
+          <span class="mx-6">C# WinForm</span>
+          <span class="mx-6 text-gray-600">•</span>
+          <span class="mx-6">ASP.NET MVC</span>
+          <span class="mx-6 text-gray-600">•</span>
+          <span class="mx-6">Java</span>
+          <span class="mx-6 text-gray-600">•</span>
+        </div>
+        <div class="marquee-content" id="marquee-3">
+          <span class="mx-6">Android Developer</span>
+          <span class="mx-6 text-gray-600">•</span>
+          <span class="mx-6">C# WinForm</span>
+          <span class="mx-6 text-gray-600">•</span>
+          <span class="mx-6">ASP.NET MVC</span>
+          <span class="mx-6 text-gray-600">•</span>
+          <span class="mx-6">Java</span>
+          <span class="mx-6 text-gray-600">•</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= ABOUT ME ================= -->
+    <section class="py-24 relative bg-black border-t border-white/5" id="about">
+      <div class="max-w-4xl mx-auto px-4 text-center">
+        <h2 class="text-3xl md:text-5xl font-bold mb-10 text-white">
+          <span
+            class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600"
+            >Introduction</span
+          >
+        </h2>
+        <div
+          class="spotlight-card glass-card p-8 md:p-12 rounded-3xl relative text-left hover:shadow-2xl hover:shadow-blue-900/20 transition-all duration-500"
+        >
+          <div class="spotlight-overlay"></div>
+          <i
+            data-lucide="quote"
+            class="absolute top-6 left-6 w-16 h-16 text-blue-500/10 z-10"
+          ></i>
+          <p
+            class="text-lg md:text-xl text-gray-300 leading-relaxed relative z-10 font-light"
+          >
+            I am a computer science student specializing in mobile programming.
+            I enjoy transforming complex problems into efficient solutions. My
+            ideal goal: to write clean, maintainable code that actually solves
+            real-world problems.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TECH STACK (ANTI-GRAVITY) ================= -->
+    <section
+      class="py-24 relative z-10 bg-gray-900 overflow-hidden"
+      id="skills"
+    >
+      <div class="max-w-7xl mx-auto px-4">
+        <h2 class="text-3xl md:text-5xl font-bold text-center mb-24 text-white">
+          Core
+          <span
+            class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600"
+            >Languages</span
+          >
+        </h2>
+
+        <!-- Khu vực không trọng lượng Container -->
+        <div
+          class="relative w-full h-[500px] flex justify-center items-center flex-wrap gap-6 md:gap-10"
+          id="anti-gravity-container"
+        >
+          <div
+            class="skill-item glass-card px-8 py-5 rounded-2xl flex items-center gap-3"
+          >
+            <i data-lucide="code-2" class="text-purple-500 w-8 h-8"></i>
+            <span class="text-2xl font-semibold">C#</span>
+          </div>
+
+          <div
+            class="skill-item glass-card px-8 py-5 rounded-2xl flex items-center gap-3"
+          >
+            <i data-lucide="coffee" class="text-orange-500 w-8 h-8"></i>
+            <span class="text-2xl font-semibold">Java</span>
+          </div>
+
+          <div
+            class="skill-item glass-card px-8 py-5 rounded-2xl flex items-center gap-3"
+          >
+            <i data-lucide="database" class="text-green-400 w-8 h-8"></i>
+            <span class="text-2xl font-semibold">SQL</span>
+          </div>
+
+          <div
+            class="skill-item glass-card px-8 py-5 rounded-2xl flex items-center gap-3"
+          >
+            <i data-lucide="file-json-2" class="text-yellow-400 w-8 h-8"></i>
+            <span class="text-2xl font-semibold">JavaScript</span>
+          </div>
+
+          <div
+            class="skill-item glass-card px-8 py-5 rounded-2xl flex items-center gap-3"
+          >
+            <i data-lucide="smartphone" class="text-green-500 w-8 h-8"></i>
+            <span class="text-2xl font-semibold">Android</span>
+          </div>
+
+          <div
+            class="skill-item glass-card px-8 py-5 rounded-2xl flex items-center gap-3"
+          >
+            <i data-lucide="layout" class="text-blue-400 w-8 h-8"></i>
+            <span class="text-2xl font-semibold">ASP.NET MVC</span>
+          </div>
+
+          <div
+            class="skill-item glass-card px-8 py-5 rounded-2xl flex items-center gap-3"
+          >
+            <i data-lucide="monitor" class="text-cyan-400 w-8 h-8"></i>
+            <span class="text-2xl font-semibold">WinForm</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROJECT SHOWCASE ================= -->
+    <section class="py-24 bg-gray-900 relative" id="projects">
+      <div class="max-w-7xl mx-auto px-4">
+        <h2 class="text-3xl md:text-5xl font-bold text-center mb-24">
+          Personal
+          <span
+            class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600"
+            >Project</span
+          >
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+          <!-- Dự án 1: C# -->
+          <div
+            class="spotlight-card project-card glass-card rounded-3xl p-8 group hover:-translate-y-4 hover:shadow-2xl hover:shadow-blue-500/30 transition-all duration-500 ease-out border border-white/10 hover:border-blue-500/50"
+          >
+            <div class="spotlight-overlay"></div>
+            <div
+              class="h-48 bg-gradient-to-br from-blue-600/20 to-transparent rounded-2xl mb-6 overflow-hidden relative flex items-center justify-center border border-blue-500/20 group-hover:border-blue-400/50 transition-colors z-10"
+            >
+              <i
+                data-lucide="store"
+                class="w-20 h-20 text-blue-400 group-hover:scale-125 group-hover:text-cyan-300 transition-all duration-500 drop-shadow-[0_0_15px_rgba(59,130,246,0.5)]"
+              ></i>
+            </div>
+            <div class="flex items-center gap-3 mb-4">
+              <span
+                class="text-xs font-semibold px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full border border-blue-400/30"
+                >C# WinForm</span
+              >
+              <span
+                class="text-xs font-semibold px-3 py-1 bg-green-500/20 text-green-300 rounded-full border border-green-400/30"
+                >SQL</span
+              >
+            </div>
+            <h3
+              class="text-2xl font-bold mb-3 text-white group-hover:text-blue-300 transition-colors"
+            >
+              Management System
+            </h3>
+            <p class="text-gray-400 text-sm leading-relaxed mb-6">
+              This desktop application manages warehouse and supply chain
+              processes, generates detailed sales reports, and monitors data
+              using static SQL.
+            </p>
+            <a
+              href="https://github.com/KibanDev/BaoCao_WinForm"
+              target="_blank"
+              class="inline-flex items-center gap-2 text-white hover:text-blue-400 transition-colors font-medium relative group-hover:translate-x-2"
+            >
+              Xem trên GitHub <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+
+          <!-- Dự án 2: Web ASP.NET -->
+          <div
+            class="spotlight-card project-card glass-card rounded-3xl p-8 group hover:-translate-y-4 hover:shadow-2xl hover:shadow-purple-500/30 transition-all duration-500 ease-out border border-white/10 hover:border-purple-500/50"
+          >
+            <div class="spotlight-overlay"></div>
+            <div
+              class="h-48 bg-gradient-to-br from-purple-600/20 to-transparent rounded-2xl mb-6 overflow-hidden relative flex items-center justify-center border border-purple-500/20 group-hover:border-purple-400/50 transition-colors z-10"
+            >
+              <i
+                data-lucide="shopping-cart"
+                class="w-20 h-20 text-purple-400 group-hover:scale-125 group-hover:text-pink-300 transition-all duration-500 drop-shadow-[0_0_15px_rgba(168,85,247,0.5)]"
+              ></i>
+            </div>
+            <div class="flex items-center gap-3 mb-4">
+              <span
+                class="text-xs font-semibold px-3 py-1 bg-purple-500/20 text-purple-300 rounded-full border border-purple-400/30"
+                >ASP.NET MVC</span
+              >
+              <span
+                class="text-xs font-semibold px-3 py-1 bg-yellow-500/20 text-yellow-300 rounded-full border border-yellow-400/30"
+                >JS</span
+              >
+            </div>
+            <h3
+              class="text-2xl font-bold mb-3 text-white group-hover:text-purple-300 transition-colors"
+            >
+              E-commerce Web
+            </h3>
+            <p class="text-gray-400 text-sm leading-relaxed mb-6">
+              The e-commerce platform architecture is multi-segment, integrating
+              online payment gateways, session shopping carts, and real-time
+              filtering features.
+            </p>
+            <a
+              href="#"
+              class="inline-flex items-center gap-2 text-white hover:text-purple-400 transition-colors font-medium relative group-hover:translate-x-2"
+            >
+              Xem Source <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+
+          <!-- Dự án 3: Java Android -->
+          <div
+            class="spotlight-card project-card glass-card rounded-3xl p-8 group hover:-translate-y-4 hover:shadow-2xl hover:shadow-cyan-500/30 transition-all duration-500 ease-out border border-white/10 hover:border-cyan-500/50"
+          >
+            <div class="spotlight-overlay"></div>
+            <div
+              class="h-48 bg-gradient-to-br from-cyan-600/20 to-transparent rounded-2xl mb-6 overflow-hidden relative flex items-center justify-center border border-cyan-500/20 group-hover:border-cyan-400/50 transition-colors z-10"
+            >
+              <i
+                data-lucide="cloud-lightning"
+                class="w-20 h-20 text-cyan-400 group-hover:scale-125 group-hover:text-emerald-300 transition-all duration-500 drop-shadow-[0_0_15px_rgba(34,211,238,0.5)]"
+              ></i>
+            </div>
+            <div class="flex items-center gap-3 mb-4">
+              <span
+                class="text-xs font-semibold px-3 py-1 bg-orange-500/20 text-orange-300 rounded-full border border-orange-400/30"
+                >Java</span
+              >
+              <span
+                class="text-xs font-semibold px-3 py-1 bg-green-500/20 text-green-300 rounded-full border border-green-400/30"
+                >Android</span
+              >
+            </div>
+            <h3
+              class="text-2xl font-bold mb-3 text-white group-hover:text-cyan-300 transition-colors"
+            >
+              Weather App
+            </h3>
+            <p class="text-gray-400 text-sm leading-relaxed mb-6">
+              Native Android weather app, parsing RESTful API data from
+              OpenWeatherMap. Features a smart UI that changes color according
+              to sunrise/sunset.
+            </p>
+            <a
+              href="#"
+              class="inline-flex items-center gap-2 text-white hover:text-cyan-400 transition-colors font-medium relative group-hover:translate-x-2"
+            >
+              Xem Demo <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+
+          <!-- Dự án 4: Thiết kế đồ họa -->
+          <div
+            class="spotlight-card project-card glass-card rounded-3xl p-8 group hover:-translate-y-4 hover:shadow-2xl hover:shadow-pink-500/30 transition-all duration-500 ease-out border border-white/10 hover:border-pink-500/50"
+          >
+            <div class="spotlight-overlay"></div>
+            <div
+              class="h-48 bg-gradient-to-br from-pink-600/20 to-transparent rounded-2xl mb-6 overflow-hidden relative flex items-center justify-center border border-pink-500/20 group-hover:border-pink-400/50 transition-colors z-10"
+            >
+              <i
+                data-lucide="palette"
+                class="w-20 h-20 text-pink-400 group-hover:scale-125 group-hover:text-rose-300 transition-all duration-500 drop-shadow-[0_0_15px_rgba(244,114,182,0.5)]"
+              ></i>
+            </div>
+            <div class="flex items-center gap-3 mb-4">
+              <span
+                class="text-xs font-semibold px-3 py-1 bg-pink-500/20 text-pink-300 rounded-full border border-pink-400/30"
+                >Graphic Design</span
+              >
+            </div>
+            <h3
+              class="text-2xl font-bold mb-3 text-white group-hover:text-pink-300 transition-colors"
+            >
+              Bài tập Thiết kế đồ họa
+            </h3>
+            <p class="text-gray-400 text-sm leading-relaxed mb-6">
+              Tổng hợp các dự án sáng tạo và bài tập thiết kế đồ họa cá nhân.
+            </p>
+            <a
+              href="https://github.com/KibanDev/BaiTapTKDH"
+              target="_blank"
+              class="inline-flex items-center gap-2 text-white hover:text-pink-400 transition-colors font-medium relative group-hover:translate-x-2"
+            >
+              Xem trên GitHub <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FOOTER & CONTACT ================= -->
+    <footer
+      class="pt-24 pb-10 border-t border-white/10 bg-black relative overflow-hidden"
+      id="contact"
+    >
+      <!-- Glow effect in background -->
+      <div
+        class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-2xl h-64 bg-cyan-600/20 blur-[120px] rounded-full pointer-events-none"
+      ></div>
+
+      <div class="max-w-4xl mx-auto px-4 text-center mb-16 relative z-10">
+        <h2
+          class="text-4xl md:text-6xl font-bold text-white mb-6 tracking-tight"
+        >
+          Let's work
+          <span
+            class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-500"
+            >together</span
+          >
+        </h2>
+        <p
+          class="text-gray-400 mb-10 max-w-lg mx-auto text-lg hover:text-gray-300 transition-colors"
+        >
+          Currently open for new opportunities. Whether you have a question or
+          just want to say hi, I'll try my best to get back to you!
+        </p>
+
+        <a
+          href="mailto:mnhut.dark@gmail.com"
+          class="magnetic inline-flex items-center gap-3 px-10 py-4 mb-4 rounded-full bg-white text-black font-bold hover:bg-gray-200 transition-all shadow-[0_0_30px_rgba(255,255,255,0.2)]"
+        >
+          <i data-lucide="mail" class="w-5 h-5"></i> mnhut.dark@gmail.com
+        </a>
+
+        <div
+          class="flex justify-center gap-6 mt-8 pb-10 border-b border-white/5 w-full max-w-md mx-auto"
+        >
+          <a
+            href="https://github.com/KibanDev"
+            target="_blank"
+            class="magnetic p-4 glass-card rounded-full text-gray-400 hover:text-white hover:shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all"
+            ><i data-lucide="github" class="w-6 h-6"></i
+          ></a>
+          <a
+            href="#"
+            class="magnetic p-4 glass-card rounded-full text-gray-400 hover:text-blue-400 hover:shadow-[0_0_20px_rgba(59,130,246,0.3)] transition-all"
+            ><i data-lucide="linkedin" class="w-6 h-6"></i
+          ></a>
+          <a
+            href="#"
+            class="magnetic p-4 glass-card rounded-full text-gray-400 hover:text-pink-400 hover:shadow-[0_0_20px_rgba(236,72,153,0.3)] transition-all"
+            ><i data-lucide="instagram" class="w-6 h-6"></i
+          ></a>
+        </div>
+      </div>
+
+      <div
+        class="text-center text-gray-600 text-sm border-t border-white/10 pt-8 mt-8 relative z-10"
+      >
+        <p>
+          Phát triển và thiết kế với
+          <i
+            data-lucide="heart"
+            class="w-3 h-3 inline text-red-500 animate-pulse"
+          ></i>
+          bởi Đỗ Minh Nhựt - &copy; 2026
+        </p>
+      </div>
+    </footer>
+
+    <!-- ================= SCRIPTS ================= -->
+    <script>
+      // Kích hoạt Icon của Lucide
+      lucide.createIcons();
+
+      // ---- GSAP SCROLLTRIGGER ANIMATIONS ----
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Hiệu ứng Fade Up cho các Section Headers
+      const sections = ["#about", "#skills", "#projects"];
+      sections.forEach((sec) => {
+        gsap.fromTo(
+          sec + " h2",
+          { opacity: 0, y: 50 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            ease: "power3.out",
+            scrollTrigger: { trigger: sec, start: "top 80%" },
+          },
+        );
+      });
+
+      // Hiệu ứng xuất hiện từng dự án (Stagger Cards)
+      gsap.fromTo(
+        ".project-card",
+        { opacity: 0, y: 100, rotationX: 10 },
+        {
+          opacity: 1,
+          y: 0,
+          rotationX: 0,
+          duration: 0.8,
+          stagger: 0.15,
+          ease: "back.out(1.2)",
+          scrollTrigger: { trigger: "#projects", start: "top 75%" },
+        },
+      );
+
+      // ---- LOGIC ANTI-GRAVITY SỬ DỤNG GSAP ----
+      const skills = document.querySelectorAll(".skill-item");
+      const container = document.getElementById("anti-gravity-container");
+
+      // 1. Vòng lặp làm các phần tử bay lên/xuống (Floating)
+      skills.forEach((skill) => {
+        // Setup thời gian chênh lệch ngẫu nhiên
+        const duration = 2.5 + Math.random() * 2;
+        const delay = Math.random() * 1.5;
+
+        // Bay lên xuống và nghiêng nhẹ
+        gsap.to(skill, {
+          y: `-=${10 + Math.random() * 20}`,
+          x: `-=${5 - Math.random() * 10}`,
+          rotation: -4 + Math.random() * 8,
+          duration: duration,
+          yoyo: true,
+          repeat: -1,
+          ease: "sine.inOut",
+          delay: delay,
+        });
+      });
+
+      // 2. Tương tác "Đẩy ra" khi chuột lại gần (Magnetic Repulsion)
+      if (window.matchMedia("(min-width: 768px)").matches) {
+        container.addEventListener("mousemove", (e) => {
+          skills.forEach((skill) => {
+            const rect = skill.getBoundingClientRect();
+            const skillCenterX = rect.left + rect.width / 2;
+            const skillCenterY = rect.top + rect.height / 2;
+
+            const distanceX = e.clientX - skillCenterX;
+            const distanceY = e.clientY - skillCenterY;
+            const distance = Math.sqrt(
+              distanceX * distanceX + distanceY * distanceY,
+            );
+
+            // Nếu chuột chui vào vùng báo động (120px) quanh skill card
+            if (distance < 120) {
+              const pushX = -(distanceX / distance) * (120 - distance) * 0.4;
+              const pushY = -(distanceY / distance) * (120 - distance) * 0.4;
+
+              // Đẩy card ra để nhường chỗ
+              gsap.to(skill, {
+                x: pushX,
+                y: `+=${pushY}`,
+                scale: 1.1,
+                borderColor: "rgba(96, 165, 250, 0.4)",
+                boxShadow: "0 0 25px rgba(59, 130, 246, 0.5)",
+                duration: 0.4,
+                ease: "power2.out",
+              });
+            } else {
+              // Trở về trạng thái đàn hồi
+              gsap.to(skill, {
+                x: 0,
+                scale: 1,
+                borderColor: "rgba(255, 255, 255, 0.08)",
+                boxShadow: "0 8px 32px 0 rgba(0, 0, 0, 0.37)",
+                duration: 1.2,
+                ease: "elastic.out(1, 0.4)",
+              });
+            }
+          });
+        });
+
+        // Khi rời chuột khỏi container thì xoá mọi lực đẩy
+        container.addEventListener("mouseleave", () => {
+          skills.forEach((skill) => {
+            gsap.to(skill, {
+              x: 0,
+              scale: 1,
+              boxShadow: "0 8px 32px 0 rgba(0, 0, 0, 0.37)",
+              borderColor: "rgba(255, 255, 255, 0.08)",
+              duration: 1.2,
+              ease: "elastic.out(1, 0.4)",
+            });
+          });
+        });
+      }
+
+      // ---- SPOTLIGHT EFFECT ----
+      document.querySelectorAll(".spotlight-card").forEach((card) => {
+        card.addEventListener("mousemove", (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          card.style.setProperty("--mouse-x", `${x}px`);
+          card.style.setProperty("--mouse-y", `${y}px`);
+        });
+      });
+
+      // ---- CUSTOM CURSOR EFFECT ----
+      const cursorDot = document.getElementById("cursor-dot");
+      const cursorOutline = document.getElementById("cursor-outline");
+      if (window.innerWidth > 768 && cursorDot && cursorOutline) {
+        window.addEventListener("mousemove", (e) => {
+          const posX = e.clientX;
+          const posY = e.clientY;
+          cursorDot.style.left = `${posX}px`;
+          cursorDot.style.top = `${posY}px`;
+
+          gsap.to(cursorOutline, {
+            left: posX,
+            top: posY,
+            duration: 0.15,
+            ease: "power2.out",
+          });
+        });
+        // Hiệu ứng phình to khi hover qua link, button, project
+        document
+          .querySelectorAll("a, button, .skill-item, .project-card")
+          .forEach((el) => {
+            el.addEventListener("mouseenter", () => {
+              gsap.to(cursorOutline, {
+                scale: 1.8,
+                backgroundColor: "rgba(59, 130, 246, 0.1)",
+                borderColor: "rgba(59, 130, 246, 0.8)",
+                duration: 0.2,
+              });
+            });
+            el.addEventListener("mouseleave", () => {
+              gsap.to(cursorOutline, {
+                scale: 1,
+                backgroundColor: "transparent",
+                borderColor: "rgba(59, 130, 246, 0.5)",
+                duration: 0.2,
+              });
+            });
+          });
+      }
+
+      // ---- SCROLL PROGRESS BAR ----
+      window.addEventListener("scroll", () => {
+        const winScroll =
+          document.body.scrollTop || document.documentElement.scrollTop;
+        const height =
+          document.documentElement.scrollHeight -
+          document.documentElement.clientHeight;
+        const scrolled = (winScroll / height) * 100;
+        const progressBar = document.getElementById("scroll-progress");
+        if (progressBar) progressBar.style.width = scrolled + "%";
+      });
+
+      // ---- 3D TILT EFFECT ON CARDS ----
+      if (window.innerWidth > 768) {
+        document.querySelectorAll(".project-card").forEach((card) => {
+          card.addEventListener("mousemove", (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+
+            const rotateX = ((y - centerY) / centerY) * -10;
+            const rotateY = ((x - centerX) / centerX) * 10;
+
+            gsap.to(card, {
+              rotationX: rotateX,
+              rotationY: rotateY,
+              transformPerspective: 1000,
+              duration: 0.4,
+              ease: "power1.out",
+            });
+          });
+          card.addEventListener("mouseleave", () => {
+            gsap.to(card, {
+              rotationX: 0,
+              rotationY: 0,
+              duration: 0.5,
+              ease: "power2.out",
+            });
+          });
+        });
+
+        // ---- MAGNETIC ELEMENT EFFECT ----
+        document.querySelectorAll(".magnetic").forEach((btn) => {
+          btn.addEventListener("mousemove", (e) => {
+            const rect = btn.getBoundingClientRect();
+            const h = rect.width / 2;
+            const v = rect.height / 2;
+            const x = e.clientX - rect.left - h;
+            const y = e.clientY - rect.top - v;
+
+            gsap.to(btn, {
+              x: x * 0.4,
+              y: y * 0.4,
+              scale: 1.1,
+              duration: 0.3,
+              ease: "power2.out",
+            });
+          });
+          btn.addEventListener("mouseleave", () => {
+            gsap.to(btn, {
+              x: 0,
+              y: 0,
+              scale: 1,
+              duration: 0.5,
+              ease: "elastic.out(1, 0.3)",
+            });
+          });
+        });
+
+        // ---- HACKER GLITCH EFFECT SCRIPT ----
+        const stringLetters = "ABCDEFGHJKLMNOPQRSTUVWXYZ!@#$%^&*";
+        document.querySelectorAll(".glitch-text").forEach((elem) => {
+          elem.addEventListener("mouseover", (event) => {
+            let iteration = 0;
+            clearInterval(elem.dataset.interval);
+            elem.dataset.interval = setInterval(() => {
+              event.target.innerText = event.target.innerText
+                .split("")
+                .map((letter, index) => {
+                  if (index < iteration) {
+                    return event.target.dataset.value[index];
+                  }
+                  return stringLetters[
+                    Math.floor(Math.random() * stringLetters.length)
+                  ];
+                })
+                .join("");
+              if (iteration >= event.target.dataset.value.length) {
+                clearInterval(elem.dataset.interval);
+              }
+              iteration += 1 / 3;
+            }, 30);
+          });
+        });
+      } // End of Desktop Logic
+
+      // ---- SMOOTH SCROLLING (LENIS) ----
+      const lenis = new Lenis({
+        duration: 1.5,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smooth: true,
+      });
+      function raf(time) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+      }
+      requestAnimationFrame(raf);
+      lenis.on("scroll", ScrollTrigger.update);
+      gsap.ticker.add((time) => {
+        lenis.raf(time * 1000);
+      });
+      gsap.ticker.lagSmoothing(0);
+
+      // ---- PRELOADER SCREEN ----
+      const preloader = document.getElementById("preloader");
+      const loadProg = document.getElementById("load-prog");
+      const loadBar = document.getElementById("load-bar");
+      document.body.style.overflow = "hidden";
+      let progress = 0;
+      let loadInterval = setInterval(() => {
+        progress += Math.floor(Math.random() * 12) + 3;
+        if (progress >= 100) progress = 100;
+        loadProg.innerText = progress;
+        loadBar.style.width = progress + "%";
+
+        if (progress === 100) {
+          clearInterval(loadInterval);
+          setTimeout(() => {
+            gsap.to(preloader, {
+              yPercent: -100,
+              duration: 1.2,
+              ease: "power4.inOut",
+              onComplete: () => {
+                document.body.style.overflow = "";
+              },
+            });
+
+            // Reveal Hero Elements sequentially after curtain goes up
+            gsap.from(".hero-content > *", {
+              y: 50,
+              opacity: 0,
+              duration: 1,
+              stagger: 0.15,
+              ease: "power3.out",
+              delay: 0.6,
+            });
+            gsap.from("nav", {
+              y: -100,
+              opacity: 0,
+              duration: 1,
+              ease: "power3.out",
+              delay: 0.8,
+            });
+          }, 500);
+        }
+      }, 60);
+
+      // ---- INFINITE MARQUEE ANIMATION ----
+      gsap.to(".marquee-wrapper", {
+        xPercent: -33.3333,
+        ease: "none",
+        duration: 8,
+        repeat: -1,
+      });
+
+      // ---- HERO PARTICLES (NEURAL NETWORK) ----
+      const canvas = document.getElementById("hero-particles");
+      if (canvas) {
+        const ctx = canvas.getContext("2d");
+        let width = (canvas.width = window.innerWidth);
+        let height = (canvas.height = window.innerHeight);
+        let dots = [];
+        let particleCount = Math.min(window.innerWidth / 15, 120); // Responsive particle count
+        for (let i = 0; i < particleCount; i++) {
+          dots.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 1.5,
+            vy: (Math.random() - 0.5) * 1.5,
+            radius: Math.random() * 2 + 0.5,
+          });
+        }
+        function drawParticles() {
+          ctx.clearRect(0, 0, width, height);
+          ctx.fillStyle = "rgba(96, 165, 250, 0.8)";
+          for (let i = 0; i < dots.length; i++) {
+            let d1 = dots[i];
+            d1.x += d1.vx;
+            d1.y += d1.vy;
+            if (d1.x < 0) d1.x = width;
+            if (d1.x > width) d1.x = 0;
+            if (d1.y < 0) d1.y = height;
+            if (d1.y > height) d1.y = 0;
+
+            ctx.beginPath();
+            ctx.arc(d1.x, d1.y, d1.radius, 0, Math.PI * 2);
+            ctx.fill();
+
+            for (let j = i + 1; j < dots.length; j++) {
+              let d2 = dots[j];
+              let dist = Math.sqrt(
+                Math.pow(d1.x - d2.x, 2) + Math.pow(d1.y - d2.y, 2),
+              );
+              if (dist < 120) {
+                ctx.beginPath();
+                ctx.strokeStyle = `rgba(96, 165, 250, ${(1 - dist / 120) * 0.3})`;
+                ctx.lineWidth = 1;
+                ctx.moveTo(d1.x, d1.y);
+                ctx.lineTo(d2.x, d2.y);
+                ctx.stroke();
+              }
+            }
+          }
+          requestAnimationFrame(drawParticles);
+        }
+        drawParticles();
+        window.addEventListener("resize", () => {
+          width = canvas.width = window.innerWidth;
+          height = canvas.height = window.innerHeight;
+        });
+      }
+    </script>
+  </body>
+</html>

@@ -17,6 +17,8 @@ export const profile = {
     en: 'An Information Technology student who enjoys software development, artificial intelligence and computer vision — focused on building intelligent recognition systems and applying technology to practical problems.',
     vi: 'Sinh viên Công nghệ thông tin yêu thích phát triển phần mềm, trí tuệ nhân tạo và thị giác máy tính. Tập trung xây dựng các hệ thống nhận diện thông minh và ứng dụng công nghệ vào thực tế.',
   } as Localized,
+  /** Hero badge — the target title from the CV. */
+  headline: { en: 'AI Engineer Intern', vi: 'AI Engineer Intern' } as Localized,
   level: { en: 'Student / Fresher Developer', vi: 'Sinh viên / Fresher Developer' } as Localized,
   university: { en: 'Nam Can Tho University', vi: 'Đại học Nam Cần Thơ' } as Localized,
   major: { en: 'Information Technology', vi: 'Công nghệ thông tin' } as Localized,

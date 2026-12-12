@@ -43,7 +43,7 @@ export function Hero() {
             <div className="mb-7 flex flex-wrap gap-2">
               <span className="chip">
                 <User className="size-3.5 text-accent" aria-hidden />
-                {l(profile.level)}
+                {l(profile.headline)}
               </span>
               <span className="chip">
                 <MapPin className="size-3.5 text-accent" aria-hidden />

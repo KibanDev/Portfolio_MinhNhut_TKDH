@@ -7,7 +7,7 @@ import { fileURLToPath, URL } from 'node:url'
  * SITE_URL: public domain of the deployed site (used by sitemap, robots, canonical, Open Graph).
  * BASE_PATH: sub-path when hosted under a folder (e.g. GitHub Pages project site: "/Portfolio/").
  */
-const SITE_URL = (process.env.SITE_URL ?? 'https://kibandev.vercel.app').replace(/\/$/, '')
+const SITE_URL = (process.env.SITE_URL ?? 'https://kibandev.github.io').replace(/\/$/, '')
 const BASE_PATH = process.env.BASE_PATH ?? '/'
 const ROUTES = ['/', '/projects/fire-detection', '/projects/license-plate']
 

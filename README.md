@@ -97,7 +97,7 @@ Build command `npm run build`, publish directory `dist`. File `public/_redirects
 Repository đã có workflow `.github/workflows/deploy-pages.yml`: mỗi lần push lên nhánh `main`, GitHub tự build và deploy.
 
 - Cài đặt một lần: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-- Địa chỉ: https://kibandev.github.io/Portfolio_MinhNhut_TKDH/
+- Địa chỉ: https://kibandev.github.io (repository `KibanDev.github.io` → build ở gốc tên miền; nếu tên repo khác, website nằm ở `/<tên-repo>/`)
 - Xem tiến trình deploy ở tab **Actions** của repository.
 
 Build thử với đường dẫn con trên máy:

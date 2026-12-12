@@ -5,7 +5,7 @@ import { GithubIcon } from '@/components/ui/GithubIcon'
 import { Logo } from './Navbar'
 
 export function Footer() {
-  const { t } = usePreferences()
+  const { t, l } = usePreferences()
   return (
     <footer className="border-t border-line">
       <div className="container-page flex flex-col gap-6 py-10 sm:flex-row sm:items-center sm:justify-between">
@@ -13,7 +13,7 @@ export function Footer() {
           <Logo />
           <p className="text-sm text-muted">{t.footer.built}</p>
           <p className="font-mono text-xs text-muted">
-            © {new Date().getFullYear()} {profile.name}
+            © {new Date().getFullYear()} {l(profile.name)}
           </p>
         </div>
         <div className="flex items-center gap-2">

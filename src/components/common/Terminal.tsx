@@ -4,10 +4,10 @@ import { profile } from '@/data/profile'
 
 /** Decorative terminal summarising the profile. Content comes from data/i18n — nothing invented. */
 export function Terminal({ className }: { className?: string }) {
-  const { t } = usePreferences()
+  const { t, l } = usePreferences()
   const reduce = useReducedMotion()
   const lines: { cmd: string; out: string }[] = [
-    { cmd: 'whoami', out: `${profile.name} (${profile.brand})` },
+    { cmd: 'whoami', out: `${l(profile.name)} (${profile.brand})` },
     { cmd: 'cat focus.txt', out: 'Python · AI · Computer Vision' },
     { cmd: 'ls stack/', out: 'pytorch/  opencv/  yolo/' },
     { cmd: 'echo $STATUS', out: t.terminal.statusValue },

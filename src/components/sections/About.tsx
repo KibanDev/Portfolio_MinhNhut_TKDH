@@ -31,7 +31,7 @@ export function About() {
   const { t, l } = usePreferences()
   const reveal = useRevealProps()
   const rows: [string, string][] = [
-    [t.about.name, profile.name],
+    [t.about.name, l(profile.name)],
     [t.about.level, l(profile.level)],
     [t.about.university, l(profile.university)],
     [t.about.major, l(profile.major)],

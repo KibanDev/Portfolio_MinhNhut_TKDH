@@ -15,7 +15,7 @@ const rise = (delay: number) => ({ className: 'anim-rise', style: { animationDel
 
 export function Hero() {
   const { t, l } = usePreferences()
-  const [first, ...rest] = profile.nameUpper.split(' ')
+  const [first, ...rest] = l(profile.nameUpper).split(' ')
 
   return (
     <section
@@ -134,7 +134,7 @@ export function Hero() {
               person · {profile.brand}
             </figcaption>
           </figure>
-          <Terminal className="relative z-10 mx-auto -mt-16 w-[92%] sm:w-[85%] lg:absolute lg:-bottom-12 lg:-left-10 lg:mt-0 lg:w-[280px]" />
+          <Terminal className="relative z-10 mx-auto -mt-8 w-[92%] sm:w-[85%] lg:mx-0 lg:-mt-10 lg:-ml-10 lg:w-[300px]" />
         </div>
       </div>
     </section>

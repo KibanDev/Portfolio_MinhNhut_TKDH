@@ -18,7 +18,7 @@ export const en = {
     available: 'Open to internship & fresher roles',
     explore: 'Explore My Projects',
     contact: 'Contact Me',
-    portraitAlt: 'Portrait of Đỗ Minh Nhựt',
+    portraitAlt: 'Portrait of Do Minh Nhut',
     photoSoon: 'Photo coming soon',
     scroll: 'Scroll',
   },
@@ -129,7 +129,7 @@ export const en = {
     unavailable: 'The CV is being updated. Please contact me by email in the meantime.',
   },
   footer: {
-    built: 'Designed & built by Đỗ Minh Nhựt with React, TypeScript & Tailwind CSS.',
+    built: 'Designed & built by Do Minh Nhut with React, TypeScript & Tailwind CSS.',
     backToTop: 'Back to top',
   },
   notFound: {
@@ -138,7 +138,7 @@ export const en = {
     home: 'Back to home',
   },
   meta: {
-    homeTitle: 'Đỗ Minh Nhựt (KibanDev) — Python Developer · AI & Computer Vision',
+    homeTitle: 'Do Minh Nhut (KibanDev) — Python Developer · AI & Computer Vision',
   },
 }
 

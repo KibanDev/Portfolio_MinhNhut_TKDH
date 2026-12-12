@@ -9,7 +9,7 @@ const og = `<html><body style="margin:0;width:1200px;height:630px;background:#05
 <div style="position:absolute;top:-220px;left:200px;width:900px;height:500px;border-radius:50%;background:rgba(37,99,235,.28);filter:blur(120px)"></div>
 <div style="position:absolute;left:80px;top:90px;right:80px">
   <div style="display:flex;align-items:center;gap:16px;font-size:30px;font-weight:600"><div style="width:56px;height:56px">${favicon}</div>Kiban<span style="color:#38BDF8;margin-left:-16px">Dev</span></div>
-  <div style="margin-top:70px;font-size:92px;font-weight:800;letter-spacing:-3px;line-height:1">ĐỖ MINH NHỰT</div>
+  <div style="margin-top:70px;font-size:92px;font-weight:800;letter-spacing:-3px;line-height:1">DO MINH NHUT</div>
   <div style="margin-top:26px;font-family:Consolas,monospace;font-size:30px;color:#38BDF8">&gt; Python Developer &amp; Computer Vision Enthusiast</div>
   <div style="margin-top:18px;font-size:30px;color:#94A3B8">Building intelligent solutions for real-world problems.</div>
 </div></body></html>`

@@ -108,7 +108,7 @@ export function Contact() {
 
         <Reveal delay={0.1} className="lg:pt-6">
           <div className="card p-2 px-5 sm:px-6">
-            <p className="border-b border-line py-4 font-display text-lg font-semibold">{profile.name}</p>
+            <p className="border-b border-line py-4 font-display text-lg font-semibold">{l(profile.name)}</p>
             <ul>
               <Row
                 icon={<Mail className="size-4" aria-hidden />}

@@ -1,8 +1,9 @@
 import type { Localized } from './types'
 
 export const profile = {
-  name: 'Đỗ Minh Nhựt',
-  nameUpper: 'ĐỖ MINH NHỰT',
+  /** English uses the unaccented spelling (as on the CV). */
+  name: { en: 'Do Minh Nhut', vi: 'Đỗ Minh Nhựt' } as Localized,
+  nameUpper: { en: 'DO MINH NHUT', vi: 'ĐỖ MINH NHỰT' } as Localized,
   brand: 'KibanDev',
   role: {
     en: 'Python Developer & Computer Vision Enthusiast',

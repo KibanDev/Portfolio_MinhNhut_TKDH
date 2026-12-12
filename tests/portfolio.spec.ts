@@ -28,7 +28,7 @@ test('home renders without console errors', async ({ page }) => {
   page.on('pageerror', (e) => errors.push(e.message))
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()))
   await page.goto('/')
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('ĐỖ')
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('MINH NHUT')
   for (const id of ['about', 'skills', 'projects', 'education', 'github', 'contact']) {
     await expect(page.locator(`#${id}`)).toHaveCount(1)
   }
@@ -116,7 +116,7 @@ test('download CV shows notice while no CV is configured', async ({ page }) => {
 
 test('images load and internal assets resolve', async ({ page, request }) => {
   await page.goto('/')
-  const avatar = page.getByRole('img', { name: 'Portrait of Đỗ Minh Nhựt' })
+  const avatar = page.getByRole('img', { name: 'Portrait of Do Minh Nhut' })
   await expect(avatar).toBeVisible()
   expect(await avatar.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true)
   for (const path of ['/favicon.svg', '/og-image.png', '/robots.txt', '/sitemap.xml', '/icons/apple-touch-icon.png']) {

@@ -25,6 +25,10 @@ function useHashScroll() {
 
 export function Layout() {
   useHashScroll()
+  // Marks the app as interactive (after hydration). Used by E2E tests; harmless otherwise.
+  useEffect(() => {
+    document.documentElement.dataset.ready = 'true'
+  }, [])
   return (
     <>
       <ScrollProgress />

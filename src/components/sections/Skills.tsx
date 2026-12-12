@@ -53,7 +53,10 @@ export function Skills() {
               <h3 className="mb-4 text-lg font-semibold">{l(group.title)}</h3>
               <ul className="flex flex-wrap gap-2">
                 {group.items.map((item) => (
-                  <li key={item} className="chip text-[13px] text-fg/90">
+                  <li
+                    key={item}
+                    className="chip text-[13px] text-fg/90 transition-[transform,border-color,color] duration-200 hover:-translate-y-0.5 hover:border-accent/50 hover:text-accent"
+                  >
                     {item}
                   </li>
                 ))}

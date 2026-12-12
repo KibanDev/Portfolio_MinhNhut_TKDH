@@ -26,15 +26,17 @@ export function Hero() {
       {/* Background: grid + ocean light */}
       <div
         aria-hidden
-        className="bg-grid absolute inset-0 [mask-image:radial-gradient(75%_60%_at_50%_30%,black,transparent)]"
+        className="absolute inset-0 overflow-hidden [mask-image:radial-gradient(75%_60%_at_50%_30%,black,transparent)]"
+      >
+        <div className="bg-grid anim-drift absolute inset-x-0 -top-14 bottom-0" />
+      </div>
+      <div
+        aria-hidden
+        className="anim-float absolute -top-40 left-1/2 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-primary/20 blur-[120px]"
       />
       <div
         aria-hidden
-        className="absolute -top-40 left-1/2 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-primary/20 blur-[120px]"
-      />
-      <div
-        aria-hidden
-        className="absolute top-40 right-[-10%] h-[320px] w-[420px] rounded-full bg-highlight/10 blur-[100px]"
+        className="anim-float-alt absolute top-40 right-[-10%] h-[320px] w-[420px] rounded-full bg-highlight/10 blur-[100px]"
       />
 
       <div className="container-page relative grid items-center gap-14 lg:grid-cols-[1.2fr_0.8fr] lg:gap-10">
@@ -98,7 +100,12 @@ export function Hero() {
           style={{ animationDelay: '0.2s' }}
           className="anim-rise relative mx-auto w-full max-w-[380px] lg:max-w-none"
         >
-          <figure className="frame-corners relative p-3 [--fs:22px]">
+          <figure className="relative p-3">
+            {/* Detection frame "locks on" to the portrait. */}
+            <span
+              aria-hidden
+              className="frame-corners anim-lock pointer-events-none absolute inset-0 [--fs:22px]"
+            />
             <div className="relative aspect-[4/5] overflow-hidden rounded-md border border-line bg-bg-2">
               {profile.avatar ? (
                 <picture>
@@ -129,8 +136,12 @@ export function Hero() {
                 aria-hidden
                 className="absolute inset-0 bg-gradient-to-t from-bg/70 via-transparent to-primary/10 mix-blend-multiply"
               />
+              <span
+                aria-hidden
+                className="anim-scan pointer-events-none absolute inset-x-0 top-0 h-20 border-b border-highlight/60 bg-gradient-to-b from-transparent to-highlight/15"
+              />
             </div>
-            <figcaption className="absolute top-3 left-3 -translate-y-full bg-accent px-2 py-0.5 font-mono text-[11px] font-medium text-bg">
+            <figcaption className="anim-tag absolute top-3 left-3 -translate-y-full bg-accent px-2 py-0.5 font-mono text-[11px] font-medium text-bg">
               person · {profile.brand}
             </figcaption>
           </figure>

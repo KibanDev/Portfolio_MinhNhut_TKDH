@@ -1,0 +1,160 @@
+@import 'tailwindcss';
+@import './fonts.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant light (&:where(.light, .light *));
+
+:root,
+.dark {
+  --c-bg: #050b14;
+  --c-bg-2: #0b1424;
+  --c-card: #101c2e;
+  --c-primary: #2563eb;
+  --c-accent: #38bdf8;
+  --c-highlight: #22d3ee;
+  --c-fg: #f8fafc;
+  --c-muted: #94a3b8;
+  --c-border: #1e293b;
+  --c-grid: rgb(56 189 248 / 0.06);
+  --c-glow: rgb(37 99 235 / 0.22);
+  color-scheme: dark;
+}
+
+.light {
+  --c-bg: #f6f8fb;
+  --c-bg-2: #edf1f7;
+  --c-card: #ffffff;
+  --c-primary: #1d4ed8;
+  --c-accent: #0369a1;
+  --c-highlight: #0e7490;
+  --c-fg: #0b1424;
+  --c-muted: #475569;
+  --c-border: #d5dde8;
+  --c-grid: rgb(15 23 42 / 0.05);
+  --c-glow: rgb(37 99 235 / 0.12);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--c-bg);
+  --color-bg-2: var(--c-bg-2);
+  --color-card: var(--c-card);
+  --color-primary: var(--c-primary);
+  --color-accent: var(--c-accent);
+  --color-highlight: var(--c-highlight);
+  --color-fg: var(--c-fg);
+  --color-muted: var(--c-muted);
+  --color-line: var(--c-border);
+  --font-display: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, monospace;
+  --radius-card: 10px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-bg font-sans text-fg antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--c-accent) 30%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--c-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+  .card {
+    @apply rounded-[var(--radius-card)] border border-line bg-card;
+  }
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, var(--c-grid) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--c-grid) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-md border border-line bg-bg-2 px-2.5 py-1 font-mono text-xs text-muted;
+  }
+  /* Detection-frame corners: the recurring computer-vision motif. */
+  .frame-corners {
+    --fc: var(--c-accent);
+    --fs: 14px;
+    background:
+      linear-gradient(var(--fc), var(--fc)) top left / var(--fs) 2px,
+      linear-gradient(var(--fc), var(--fc)) top left / 2px var(--fs),
+      linear-gradient(var(--fc), var(--fc)) top right / var(--fs) 2px,
+      linear-gradient(var(--fc), var(--fc)) top right / 2px var(--fs),
+      linear-gradient(var(--fc), var(--fc)) bottom left / var(--fs) 2px,
+      linear-gradient(var(--fc), var(--fc)) bottom left / 2px var(--fs),
+      linear-gradient(var(--fc), var(--fc)) bottom right / var(--fs) 2px,
+      linear-gradient(var(--fc), var(--fc)) bottom right / 2px var(--fs);
+    background-repeat: no-repeat;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Slow scanning line on project placeholders. Disabled by reduced-motion rule above. */
+@keyframes scan {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(240px);
+  }
+}
+.scanline {
+  animation: scan 5s linear infinite;
+}
+
+/* Hero entrance — pure CSS so it runs on the prerendered HTML before hydration. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@keyframes mask-up {
+  from {
+    transform: translateY(105%);
+  }
+}
+.anim-rise {
+  animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.anim-mask-up {
+  animation: mask-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
